@@ -43,12 +43,16 @@ exports.dosage= function(req, res) {
 }
 
 exports.purchase= function(req, res) {
-    // Make a get request to /api/users
+    const days = req.query.days ? Number(req.query.days) : 30; // Default to 30 days if not provided
+    console.log("📌 Days nhận từ query:", days); 
+    // Make a get request to /api/drugs
     axios.get(`${BASE_URI}:${PORT}/api/drugs`)//get request to pull drugs
         .then(function(response){
-            res.render('purchase', { drugs : response.data, title: 'Purchase Drugs' });// response from API request stored as drugs to display on manage.ejs
+            //console.log('Purchase data:', response.data); // Debug log
+            res.render('purchase', { drugs : response.data, title: 'Purchase Drugs', days: days});// fix: use number 30 instead of undefined variable
         })
         .catch(err =>{
+            console.error('Purchase error:', err); // Debug log
             res.send(err);
         })
 }

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title><%= title || 'Error' %> - Drug Monitor</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .error-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .error-code {
+            font-size: 72px;
+            font-weight: bold;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            font-size: 24px;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+        .error-details {
+            background: #fff;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 4px solid #dc3545;
+        }
+        .btn-home {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        .btn-home:hover {
+            background: #0056b3;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        .btn-back:hover {
+            background: #545b62;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="error-container">
+        <% if (typeof statusCode !== 'undefined') { %>
+            <div class="error-code"><%= statusCode %></div>
+        <% } else { %>
+            <div class="error-code">Error</div>
+        <% } %>
+        
+        <h1 class="error-message">
+            <% if (typeof statusCode !== 'undefined' && statusCode === 404) { %>
+                Page Not Found
+            <% } else if (typeof statusCode !== 'undefined' && statusCode === 400) { %>
+                Bad Request
+            <% } else if (typeof statusCode !== 'undefined' && statusCode === 500) { %>
+                Internal Server Error
+            <% } else { %>
+                Something went wrong
+            <% } %>
+        </h1>
+        
+        <div class="error-details">
+            <p><strong>Error Details:</strong></p>
+            <p><%= message %></p>
+            
+            <% if (typeof error !== 'undefined' && error.stack && process.env.NODE_ENV !== 'production') { %>
+                <details style="margin-top: 20px;">
+                    <summary>Technical Details (Development Mode)</summary>
+                    <pre style="text-align: left; background: #f1f1f1; padding: 10px; border-radius: 4px; margin-top: 10px;"><%= error.stack %></pre>
+                </details>
+            <% } %>
+        </div>
+        
+        <div>
+            <a href="/" class="btn-home">🏠 Go Home</a>
+            <a href="javascript:history.back()" class="btn-back">← Go Back</a>
+            <a href="/manage" class="btn-home">📋 Manage Drugs</a>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,25 +1,53 @@
-const express = require('express');// As in the server.js
-const route = express.Router(); //Allows us use express router in this file
-const services = require('../services/render');//uses the render.js file from services here
+const express = require('express');
+const route = express.Router();
+const services = require('../services/render');
+const validateDrug = require('../../middlewares/validateDrug');
+const controller = require('../controller/controller');
 
-const controller = require('../controller/controller');//uses the render.js file from services here
-
-
+// ===== Page routes =====
 route.get('/', services.home);
-
-
 route.get('/manage', services.manage);
 route.get('/dosage', services.dosage);
 route.get('/purchase', services.purchase);
 route.get('/add-drug', services.addDrug);
 route.get('/update-drug', services.updateDrug);
 
+// ===== API routes for CRUD operations =====
 
+// CREATE drug with validation middleware
+route.post('/api/drugs', validateDrug, async(req, res, next) => {
+    try {
+        await controller.create(req, res);
+    } catch (err) {
+        next(err);
+    }
+});
 
-// API for CRUD operations
-route.post('/api/drugs', controller.create);
-route.get('/api/drugs', controller.find);
-route.put('/api/drugs/:id', controller.update);
-route.delete('/api/drugs/:id', controller.delete);
+// READ all drugs
+route.get('/api/drugs', async(req, res, next) => {
+    try {
+        await controller.find(req, res);
+    } catch (err) {
+        next(err);
+    }
+});
 
-module.exports = route;//exports this so it can always be used elsewhere
+// UPDATE drug with validation middleware
+route.put('/api/drugs/:id', validateDrug, async(req, res, next) => {
+    try {
+        await controller.update(req, res);
+    } catch (err) {
+        next(err);
+    }
+});
+
+// DELETE drug
+route.delete('/api/drugs/:id', async(req, res, next) => {
+    try {
+        await controller.delete(req, res);
+    } catch (err) {
+        next(err);
+    }
+});
+
+module.exports = route;
